@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Computer Shop Work Management</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Computer Shop Dashboard</h1>
+      <p>Track repairs, assignments, parts used, and inventory in one place.</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Create Repair Job</h2>
+        <form id="repair-form">
+          <label>
+            Customer / Device
+            <input type="text" id="device" placeholder="e.g. Rahul - Dell Inspiron" required />
+          </label>
+          <label>
+            Problem
+            <textarea id="issue" rows="3" placeholder="e.g. Won't power on" required></textarea>
+          </label>
+          <label>
+            Assigned To
+            <input type="text" id="assignedTo" placeholder="Technician name" required />
+          </label>
+          <label>
+            Status
+            <select id="status">
+              <option value="todo">To Do Repairs</option>
+              <option value="doing">Doing Repairs</option>
+              <option value="done">Done Repairs</option>
+            </select>
+          </label>
+          <label>
+            Parts Used (comma separated with qty)
+            <input type="text" id="partsUsed" placeholder="e.g. SSD 256GB:1, RAM 8GB:2" />
+          </label>
+          <button type="submit">Add Repair Job</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Inventory</h2>
+        <form id="inventory-form" class="inline-form">
+          <input type="text" id="part-name" placeholder="Part name" required />
+          <input type="number" id="part-qty" min="0" placeholder="Quantity" required />
+          <button type="submit">Add / Update Part</button>
+        </form>
+        <div id="inventory-list" class="inventory-list"></div>
+      </section>
+
+      <section class="kanban">
+        <article>
+          <h3>To Do Repairs</h3>
+          <div id="todo" class="column"></div>
+        </article>
+        <article>
+          <h3>Doing Repairs</h3>
+          <div id="doing" class="column"></div>
+        </article>
+        <article>
+          <h3>Done Repairs</h3>
+          <div id="done" class="column"></div>
+        </article>
+      </section>
+    </main>
+
+    <template id="repair-template">
+      <div class="repair-card">
+        <h4 class="device"></h4>
+        <p class="issue"></p>
+        <p><strong>Assigned:</strong> <span class="assigned"></span></p>
+        <p><strong>Parts:</strong> <span class="parts"></span></p>
+        <label>
+          Move to
+          <select class="move-status">
+            <option value="todo">To Do</option>
+            <option value="doing">Doing</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <button class="delete-btn">Delete</button>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
